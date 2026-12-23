@@ -4,11 +4,13 @@ import { login, me } from "../controllers/auth.controller.js";
 import { validate } from "../middleware/error.middleware.js";
 import { protect, requireAdmin } from "../middleware/auth.middleware.js";
 
+import { emailField } from "../utils/request-validation.js";
+
 const router = Router();
 
 router.post(
   "/login",
-  [body("email").isEmail().normalizeEmail(), body("password").notEmpty()],
+  [emailField(), body("password").isString().bail().notEmpty()],
   validate,
   login
 );

@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dev:api": "npm --prefix ../backend run dev",
+    "build:all": "npm --prefix ../backend run build && npm run build",
+    "install:all": "npm ci && npm --prefix ../backend ci"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

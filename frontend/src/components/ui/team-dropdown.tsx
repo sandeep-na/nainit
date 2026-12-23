@@ -8,6 +8,7 @@ import { TeamIcon } from "@/components/common/team-icons";
 import { cn } from "@/lib/utils";
 
 interface TeamDropdownProps {
+  icon?: React.ReactNode;
   variant?: "dropdown" | "accordion";
   /** Mobile: called after any navigation so the drawer can close. */
   onNavigate?: () => void;
@@ -25,7 +26,15 @@ function Chevron({ open, className }: { open: boolean; className?: string }) {
       className={cn("inline-flex", className)}
       aria-hidden
     >
-      <svg viewBox="0 0 24 24" className="size-[0.875em]" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        className="size-[0.875em]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polyline points="6 9 12 15 18 9" />
       </svg>
     </motion.span>
@@ -34,7 +43,10 @@ function Chevron({ open, className }: { open: boolean; className?: string }) {
 
 /* ================= Desktop hover dropdown (nested: categories -> roles) ================= */
 
-function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
+function TeamMenu({
+  onNavigate,
+  icon,
+}: Pick<TeamDropdownProps, "onNavigate" | "icon">) {
   const pathname = usePathname();
   const active = pathname.startsWith("/dedicated-team");
   const [open, setOpen] = useState(false);
@@ -75,14 +87,15 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
       if (openTimer.current) clearTimeout(openTimer.current);
       if (closeTimer.current) clearTimeout(closeTimer.current);
     },
-    []
+    [],
   );
 
   // Close on outside click / Escape
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) closeNow();
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node))
+        closeNow();
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -99,7 +112,12 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
   }, [open, closeNow]);
 
   return (
-    <div ref={wrapRef} onMouseEnter={scheduleOpen} onMouseLeave={scheduleClose} className="relative">
+    <div
+      ref={wrapRef}
+      onMouseEnter={scheduleOpen}
+      onMouseLeave={scheduleClose}
+      className="relative"
+    >
       <span className="inline-flex items-center gap-1">
         <Link
           href="/dedicated-team"
@@ -107,7 +125,9 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
           onClick={closeNow}
           className="link-underline py-2 transition-colors hover:text-sky-500"
         >
-          Dedicated Team
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            {icon}Dedicated Team
+          </span>
         </Link>
         <button
           ref={chevronRef}
@@ -135,10 +155,13 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
             transition={{ duration: 0.2, ease: EASE }}
             className="absolute left-1/2 top-full z-50 w-[92vw] max-w-2xl -translate-x-1/2 pt-3"
           >
-            <div className="backdrop-blur-[18px] saturate-[1.4] overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#0a1128]/90 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl">
+            <div className="overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#0a1128] shadow-2xl shadow-cyan-500/10">
               <div className="grid grid-cols-[12rem_1fr]">
                 {/* LEFT: categories */}
-                <ul className="space-y-1 border-r border-white/10 p-3" aria-label="Team categories">
+                <ul
+                  className="space-y-1 border-r border-white/10 p-3"
+                  aria-label="Team categories"
+                >
                   {teamCategories.map((c) => {
                     const selected = c.slug === activeCategory?.slug;
                     return (
@@ -151,16 +174,20 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
                           aria-current={selected ? "true" : undefined}
                           className={cn(
                             "group flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left transition-all duration-200",
-                            "hover:bg-gradient-to-r hover:from-cyan-400/10 hover:to-rose-500/10",
-                            selected && "bg-cyan-400/10"
+                            "hover:bg-violet-400/15",
+                            selected && "bg-cyan-400/10",
                           )}
                         >
                           <span className="mt-0.5 shrink-0 text-cyan-300 transition-colors duration-200 group-hover:text-amber-300">
                             <TeamIcon slug={c.icon} />
                           </span>
                           <span className="block min-w-0">
-                            <span className="block text-sm font-semibold text-white">{c.title}</span>
-                            <span className="mt-0.5 block line-clamp-2 text-xs text-slate-400">{c.tagline}</span>
+                            <span className="block text-sm font-semibold text-white">
+                              {c.title}
+                            </span>
+                            <span className="mt-0.5 block line-clamp-2 text-xs text-slate-400">
+                              {c.tagline}
+                            </span>
                           </span>
                         </button>
                       </li>
@@ -170,7 +197,10 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
                 {/* RIGHT: active category roles */}
                 <div className="p-3">
                   {activeCategory && (
-                    <ul className="grid grid-cols-2 gap-1" aria-label={`${activeCategory.title} roles`}>
+                    <ul
+                      className="grid grid-cols-2 gap-1"
+                      aria-label={`${activeCategory.title} roles`}
+                    >
                       {activeCategory.roles.map((role) => {
                         const href = `/dedicated-team/${role.slug}`;
                         const itemActive = pathname === href;
@@ -186,13 +216,18 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
                               }}
                               className={cn(
                                 "group block rounded-xl border-l-2 border-transparent px-3 py-2.5 transition-all duration-200",
-                                "hover:bg-gradient-to-r hover:from-cyan-400/10 hover:to-rose-500/10",
-                                itemActive && "border-l-cyan-400 bg-cyan-400/10"
+                                "hover:border-l-violet-300 hover:bg-violet-400/15",
+                                itemActive &&
+                                  "border-l-cyan-400 bg-cyan-400/10",
                               )}
                             >
                               <span className="block min-w-0 transition-transform duration-200 group-hover:translate-x-[0.2em]">
-                                <span className="block text-sm font-semibold text-white">{role.title}</span>
-                                <span className="mt-0.5 block truncate text-xs text-slate-400">{role.tagline}</span>
+                                <span className="block text-sm font-semibold text-white">
+                                  {role.title}
+                                </span>
+                                <span className="mt-0.5 block truncate text-xs text-slate-400">
+                                  {role.tagline}
+                                </span>
                               </span>
                             </Link>
                           </li>
@@ -224,7 +259,10 @@ function TeamMenu({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
 
 /* ================= Mobile accordion (nested per-category accordions) ================= */
 
-function TeamAccordion({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
+function TeamAccordion({
+  onNavigate,
+  icon,
+}: Pick<TeamDropdownProps, "onNavigate" | "icon">) {
   const pathname = usePathname();
   const active = pathname.startsWith("/dedicated-team");
   const [open, setOpen] = useState(false);
@@ -235,11 +273,15 @@ function TeamAccordion({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
       <div
         className={cn(
           "flex items-center justify-between rounded-xl px-3 py-2.5",
-          active ? "bg-sky-500/10 text-sky-500" : "hover:bg-slate-100 dark:hover:bg-white/5"
+          active
+            ? "bg-sky-500/10 text-sky-500"
+            : "hover:bg-slate-100 dark:hover:bg-white/5",
         )}
       >
         <Link href="/dedicated-team" onClick={onNavigate} className="flex-1">
-          Dedicated Team
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            {icon}Dedicated Team
+          </span>
         </Link>
         <button
           type="button"
@@ -268,7 +310,9 @@ function TeamAccordion({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
                   <div key={c.slug} className="rounded-lg">
                     <button
                       type="button"
-                      onClick={() => setExpandedSlug((s) => (s === c.slug ? null : c.slug))}
+                      onClick={() =>
+                        setExpandedSlug((s) => (s === c.slug ? null : c.slug))
+                      }
                       aria-expanded={expanded}
                       aria-label={`${c.title} roles`}
                       className="active:scale-[0.99] flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-slate-100 dark:hover:bg-white/5"
@@ -307,12 +351,17 @@ function TeamAccordion({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
                                   onClick={onNavigate}
                                   className={cn(
                                     "block rounded-lg border-l-2 border-transparent px-3 py-2 text-sm transition-all duration-200",
-                                    "hover:bg-gradient-to-r hover:from-cyan-400/10 hover:to-rose-500/10",
-                                    itemActive && "border-l-cyan-400 bg-cyan-400/10 text-cyan-600 dark:text-cyan-300"
+                                    "hover:bg-violet-50 dark:hover:bg-violet-500/10",
+                                    itemActive &&
+                                      "border-l-cyan-400 bg-cyan-400/10 text-cyan-600 dark:text-cyan-300",
                                   )}
                                 >
-                                  <span className="block font-medium">{role.title}</span>
-                                  <span className="block truncate text-xs text-slate-500">{role.tagline}</span>
+                                  <span className="block font-medium">
+                                    {role.title}
+                                  </span>
+                                  <span className="block truncate text-xs text-slate-500">
+                                    {role.tagline}
+                                  </span>
                                 </Link>
                               );
                             })}
@@ -340,9 +389,13 @@ function TeamAccordion({ onNavigate }: Pick<TeamDropdownProps, "onNavigate">) {
 
 /* ================= Public API ================= */
 
-export function TeamDropdown({ variant = "dropdown", onNavigate }: TeamDropdownProps) {
+export function TeamDropdown({
+  variant = "dropdown",
+  onNavigate,
+  icon,
+}: TeamDropdownProps) {
   if (variant === "accordion") {
-    return <TeamAccordion onNavigate={onNavigate} />;
+    return <TeamAccordion icon={icon} onNavigate={onNavigate} />;
   }
-  return <TeamMenu onNavigate={onNavigate} />;
+  return <TeamMenu icon={icon} onNavigate={onNavigate} />;
 }

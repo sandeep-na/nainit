@@ -10,7 +10,11 @@ export function generateStaticParams() {
   return getAllTeamRoles().map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const found = getTeamRole(slug);
   if (!found) notFound();
@@ -21,7 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-export default async function DedicatedTeamSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function DedicatedTeamSlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const found = getTeamRole(slug);
   if (!found) notFound();

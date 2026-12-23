@@ -30,27 +30,72 @@ export function AdminLogin() {
       toast("Welcome back!");
       router.push("/dashboard");
     } catch (error) {
-      setServerError(error instanceof Error ? error.message : "Unable to sign in. Please try again.");
+      setServerError(
+        error instanceof Error
+          ? error.message
+          : "Unable to sign in. Please try again.",
+      );
     }
   };
 
   return (
     <>
-      <PageHero eyebrow="Administration" copy="Sign in with your administrator account to manage NainIT inquiries." title={<>Admin <span className="bg-[linear-gradient(92deg,#38bdf8_0%,#8b5cf6_55%,#2dd4bf_100%)] bg-clip-text text-transparent">login.</span></>} />
+      <PageHero
+        eyebrow="Administration"
+        copy="Sign in with your administrator account to manage NainIT inquiries."
+        title={
+          <>
+            Admin{" "}
+            <span className="text-violet-600 dark:text-violet-400">login.</span>
+          </>
+        }
+      />
       <section className="mx-auto w-full max-w-md px-4 pb-20 sm:px-6">
         <Card className="h-auto w-full">
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-            {serverError && <p role="alert" className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700">{serverError}</p>}
-            <Input label="Email" type="email" placeholder="admin@company.com" autoComplete="email" error={errors.email?.message} {...register("email", rules.email)} />
-            <Input label="Password" type="password" placeholder="••••••••" autoComplete="current-password" error={errors.password?.message} {...register("password", rules.password)} />
-            <Button disabled={isSubmitting} className="w-full">{isSubmitting ? "Signing in…" : "Sign in as admin →"}</Button>
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            noValidate
+            className="space-y-5"
+          >
+            {serverError && (
+              <p
+                role="alert"
+                className="rounded-lg border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700"
+              >
+                {serverError}
+              </p>
+            )}
+            <Input
+              label="Email"
+              type="email"
+              placeholder="admin@company.com"
+              autoComplete="email"
+              error={errors.email?.message}
+              {...register("email", rules.email)}
+            />
+            <Input
+              label="Password"
+              type="password"
+              placeholder="••••••••"
+              autoComplete="current-password"
+              error={errors.password?.message}
+              {...register("password", rules.password)}
+            />
+            <Button disabled={isSubmitting} className="w-full">
+              {isSubmitting ? "Signing in…" : "Sign in as admin →"}
+            </Button>
           </form>
           <p className="mt-4 text-center text-sm text-slate-500">
-            Administrator access only. <Link href="/" className="font-semibold text-sky-500 hover:underline">Back to website</Link>
+            Administrator access only.{" "}
+            <Link
+              href="/"
+              className="font-semibold text-sky-500 hover:underline"
+            >
+              Back to website
+            </Link>
           </p>
         </Card>
       </section>
     </>
   );
 }
-

@@ -23,7 +23,7 @@ export const scheduleCall = asyncHandler(async (req: Request, res: Response) => 
 });
 
 export const updateContactStatus = asyncHandler(async (req: Request, res: Response) => {
-  const record = await Contact.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { new: true, runValidators: true });
+  const record = await Contact.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { returnDocument: "after", runValidators: true });
   if (!record) { res.status(404).json({ message: "Record not found." }); return; }
   res.json({ id: record.id, status: record.status });
 });

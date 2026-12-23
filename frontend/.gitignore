@@ -23,3 +23,10 @@ next-env.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
+
+# Shared project exclusions (formerly at repository root)
+node_modules/
+.next/
+dist/
+.env.*
+coverage/

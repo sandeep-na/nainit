@@ -12,3 +12,11 @@
 *.pem
 npm-debug.log*
 *.tsbuildinfo
+
+# Shared project exclusions (formerly at repository root)
+node_modules/
+.next/
+dist/
+.env
+.env.*
+coverage/

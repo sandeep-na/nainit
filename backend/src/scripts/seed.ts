@@ -1,7 +1,7 @@
 import "dotenv/config";
 import mongoose from "mongoose";
-import { Service } from "./models/Service.js";
-import { Industry } from "./models/Industry.js";
+import { Service } from "../models/Service.js";
+import { Industry } from "../models/Industry.js";
 
 const services = [
   { slug: "web-development", title: "Web Development", tagline: "Blazing-fast sites & SaaS frontends", description: "Next.js, SEO-first builds.", image: "/images/service-web.svg", features: ["SSR/SSG", "Headless CMS"], priceFrom: "$4,800" },
@@ -25,10 +25,8 @@ const industries = [
 
 async function run() {
   await mongoose.connect(process.env.MONGO_URI ?? "");
-  await Service.deleteMany({});
-  await Industry.deleteMany({});
-  await Service.insertMany(services);
-  await Industry.insertMany(industries);
+  await Service.bulkWrite(services.map(service => ({ updateOne: { filter: { slug: service.slug }, update: { $setOnInsert: service }, upsert: true } })));
+  await Industry.bulkWrite(industries.map(industry => ({ updateOne: { filter: { slug: industry.slug }, update: { $setOnInsert: industry }, upsert: true } })));
   console.log("Seeded services + industries");
   await mongoose.disconnect();
 }

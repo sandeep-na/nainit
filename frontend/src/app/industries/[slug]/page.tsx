@@ -9,17 +9,29 @@ export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const i = industries.find((x) => x.slug === slug);
   return siteMetadata({
-    title: i ? `${i.title} Software — NainIT Solutions` : "Industry — NainIT Solutions",
+    title: i
+      ? `${i.title} Software — NainIT Solutions`
+      : "Industry — NainIT Solutions",
     description: i?.description ?? "",
-    openGraph: i ? { title: i.title, description: i.tagline, images: [{ url: i.image }] } : {},
+    openGraph: i
+      ? { title: i.title, description: i.tagline, images: [{ url: i.image }] }
+      : {},
   });
 }
 
-export default async function IndustrySlugPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function IndustrySlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
   const content = getIndustryContent(slug);

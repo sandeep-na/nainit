@@ -11,18 +11,28 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   if (!s || !getServiceContent(slug)) notFound();
   return siteMetadata({
     title: s ? `${s.title} — NainIT Solutions` : "Service — NainIT Solutions",
     description: s?.description ?? "",
-    openGraph: s ? { title: s.title, description: s.tagline, images: [{ url: s.image }] } : {},
+    openGraph: s
+      ? { title: s.title, description: s.tagline, images: [{ url: s.image }] }
+      : {},
   });
 }
 
-export default async function ServiceSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ServiceSlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   const content = getServiceContent(slug);

@@ -13,6 +13,7 @@ export interface MegaItem {
 
 interface MegaDropdownProps {
   label: string;
+  icon?: React.ReactNode;
   href: string;
   items: MegaItem[];
   footerLabel?: string;
@@ -39,7 +40,15 @@ function Chevron({ open, className }: { open: boolean; className?: string }) {
       className={cn("inline-flex", className)}
       aria-hidden
     >
-      <svg viewBox="0 0 24 24" className="size-[0.875em]" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        className="size-[0.875em]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polyline points="6 9 12 15 18 9" />
       </svg>
     </motion.span>
@@ -48,7 +57,18 @@ function Chevron({ open, className }: { open: boolean; className?: string }) {
 
 /* ================= Desktop hover dropdown ================= */
 
-function MegaMenu({ label, href, items, footerLabel, currentPath, active, columns = 2, className, onNavigate }: Omit<MegaDropdownProps, "variant">) {
+function MegaMenu({
+  label,
+  icon,
+  href,
+  items,
+  footerLabel,
+  currentPath,
+  active,
+  columns = 2,
+  className,
+  onNavigate,
+}: Omit<MegaDropdownProps, "variant">) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const chevronRef = useRef<HTMLButtonElement>(null);
@@ -84,14 +104,15 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
       if (openTimer.current) clearTimeout(openTimer.current);
       if (closeTimer.current) clearTimeout(closeTimer.current);
     },
-    []
+    [],
   );
 
   // Close on outside click / Escape
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (e: PointerEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) closeNow();
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node))
+        closeNow();
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -127,7 +148,12 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
   };
 
   return (
-    <div ref={wrapRef} className={cn("relative", className)} onMouseEnter={scheduleOpen} onMouseLeave={scheduleClose}>
+    <div
+      ref={wrapRef}
+      className={cn("relative", className)}
+      onMouseEnter={scheduleOpen}
+      onMouseLeave={scheduleClose}
+    >
       <span className="inline-flex items-center gap-1">
         <Link
           href={href}
@@ -135,7 +161,10 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
           onClick={closeNow}
           className="link-underline py-2 transition-colors hover:text-sky-500"
         >
-          {label}
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            {icon}
+            {label}
+          </span>
         </Link>
         <button
           ref={chevronRef}
@@ -164,8 +193,13 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
             onKeyDown={onMenuKeyDown}
             className="absolute left-1/2 top-full z-50 w-[92vw] max-w-xl -translate-x-1/2 pt-3"
           >
-            <div className="backdrop-blur-[18px] saturate-[1.4] overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#0a1128]/90 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl">
-              <ul className={cn("grid gap-1 p-3", columns === 3 ? "grid-cols-3" : "grid-cols-2")}>
+            <div className="overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#0a1128] shadow-2xl shadow-cyan-500/10">
+              <ul
+                className={cn(
+                  "grid gap-1 p-3",
+                  columns === 3 ? "grid-cols-3" : "grid-cols-2",
+                )}
+              >
                 {items.map((item, i) => {
                   const itemActive = currentPath === item.href;
                   return (
@@ -183,8 +217,8 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
                         }}
                         className={cn(
                           "group flex items-start gap-3 rounded-xl border-l-2 border-transparent px-3 py-3 transition-all duration-200",
-                          "hover:bg-gradient-to-r hover:from-cyan-400/10 hover:to-rose-500/10",
-                          itemActive && "border-l-cyan-400 bg-cyan-400/10"
+                          "hover:border-l-violet-300 hover:bg-violet-400/15",
+                          itemActive && "border-l-cyan-400 bg-cyan-400/10",
                         )}
                       >
                         {item.icon && (
@@ -193,9 +227,13 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
                           </span>
                         )}
                         <span className="block min-w-0 transition-transform duration-200 group-hover:translate-x-[0.2em]">
-                          <span className="block text-sm font-semibold text-white">{item.title}</span>
+                          <span className="block text-sm font-semibold text-white">
+                            {item.title}
+                          </span>
                           {item.description && (
-                            <span className="mt-0.5 block line-clamp-1 text-xs text-slate-400">{item.description}</span>
+                            <span className="mt-0.5 block line-clamp-1 text-xs text-slate-400">
+                              {item.description}
+                            </span>
                           )}
                         </span>
                       </Link>
@@ -227,7 +265,16 @@ function MegaMenu({ label, href, items, footerLabel, currentPath, active, column
 
 /* ================= Mobile accordion (inside slide-in drawer) ================= */
 
-function MegaAccordion({ label, href, items, footerLabel, currentPath, active, onNavigate }: Omit<MegaDropdownProps, "variant" | "columns">) {
+function MegaAccordion({
+  label,
+  icon,
+  href,
+  items,
+  footerLabel,
+  currentPath,
+  active,
+  onNavigate,
+}: Omit<MegaDropdownProps, "variant" | "columns">) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -235,11 +282,16 @@ function MegaAccordion({ label, href, items, footerLabel, currentPath, active, o
       <div
         className={cn(
           "flex items-center justify-between rounded-xl px-3 py-2.5",
-          active ? "bg-sky-500/10 text-sky-500" : "hover:bg-slate-100 dark:hover:bg-white/5"
+          active
+            ? "bg-sky-500/10 text-sky-500"
+            : "hover:bg-slate-100 dark:hover:bg-white/5",
         )}
       >
         <Link href={href} onClick={onNavigate} className="flex-1">
-          {label}
+          <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            {icon}
+            {label}
+          </span>
         </Link>
         <button
           type="button"
@@ -271,8 +323,9 @@ function MegaAccordion({ label, href, items, footerLabel, currentPath, active, o
                     onClick={onNavigate}
                     className={cn(
                       "group flex items-center gap-3 rounded-lg border-l-2 border-transparent px-3 py-2 text-sm transition-all duration-200",
-                      "hover:bg-gradient-to-r hover:from-cyan-400/10 hover:to-rose-500/10",
-                      itemActive && "border-l-cyan-400 bg-cyan-400/10 text-cyan-600 dark:text-cyan-300"
+                      "hover:border-l-violet-400 hover:bg-violet-500/15",
+                      itemActive &&
+                        "border-l-cyan-400 bg-cyan-400/10 text-cyan-600 dark:text-cyan-300",
                     )}
                   >
                     {item.icon && (
@@ -282,7 +335,11 @@ function MegaAccordion({ label, href, items, footerLabel, currentPath, active, o
                     )}
                     <span className="block min-w-0 transition-transform duration-200 group-hover:translate-x-[0.2em]">
                       <span className="block font-medium">{item.title}</span>
-                      {item.description && <span className="block truncate text-xs text-slate-500">{item.description}</span>}
+                      {item.description && (
+                        <span className="block truncate text-xs text-slate-500">
+                          {item.description}
+                        </span>
+                      )}
                     </span>
                   </Link>
                 );
@@ -307,10 +364,20 @@ function MegaAccordion({ label, href, items, footerLabel, currentPath, active, o
 /* ================= Public API ================= */
 
 export function MegaDropdown(props: MegaDropdownProps) {
-  const { label, href, items, footerLabel, currentPath, active, onNavigate } = props;
+  const {
+    label,
+    icon,
+    href,
+    items,
+    footerLabel,
+    currentPath,
+    active,
+    onNavigate,
+  } = props;
   if (props.variant === "accordion") {
     return (
       <MegaAccordion
+        icon={icon}
         label={label}
         href={href}
         items={items}
@@ -323,6 +390,7 @@ export function MegaDropdown(props: MegaDropdownProps) {
   }
   return (
     <MegaMenu
+      icon={icon}
       label={label}
       href={href}
       items={items}

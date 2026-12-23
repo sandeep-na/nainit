@@ -23,7 +23,7 @@ export const listApplications = asyncHandler(async (_req: Request, res: Response
 });
 
 export const updateApplicationStatus = asyncHandler(async (req: Request, res: Response) => {
-  const record = await Application.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { new: true, runValidators: true });
+  const record = await Application.findByIdAndUpdate(req.params.id, { $set: { status: req.body.status } }, { returnDocument: "after", runValidators: true });
   if (!record) { res.status(404).json({ message: "Record not found." }); return; }
   res.json({ id: record.id, status: record.status });
 });

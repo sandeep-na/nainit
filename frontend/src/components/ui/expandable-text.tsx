@@ -24,11 +24,24 @@ export function ExpandableText({
 }) {
   const [open, setOpen] = useState(false);
   const clamp =
-    lines === 1 ? "line-clamp-1" : lines === 2 ? "line-clamp-2" : lines === 4 ? "line-clamp-4" : "line-clamp-3";
+    lines === 1
+      ? "line-clamp-1"
+      : lines === 2
+        ? "line-clamp-2"
+        : lines === 4
+          ? "line-clamp-4"
+          : "line-clamp-3";
 
   return (
     <div className={className}>
-      <p className={cn("text-sm text-slate-600 dark:text-slate-400", !open && clamp)}>{text}</p>
+      <p
+        className={cn(
+          "text-sm text-slate-600 dark:text-slate-400",
+          !open && clamp,
+        )}
+      >
+        {text}
+      </p>
       <button
         type="button"
         onClick={(e) => {
@@ -39,7 +52,7 @@ export function ExpandableText({
         aria-expanded={open}
         className={cn(
           "mt-1.5 text-xs font-semibold text-sky-500 transition-colors hover:text-sky-600 hover:underline",
-          buttonClassName
+          buttonClassName,
         )}
       >
         {open ? lessLabel : moreLabel}

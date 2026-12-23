@@ -1,7 +1,14 @@
 "use client";
-import { createContext, useCallback, useEffect, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useEffect,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 import type { User } from "@/types";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 
 interface AuthState {
   user: User | null;
@@ -27,17 +34,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             localStorage.removeItem("nainit_user");
           } else if (active) setUser({ ...account, token });
         }
-      } catch {
+      } catch (error) {
         try {
+          if (
+            !(error instanceof ApiError) ||
+            ![401, 403].includes(error.status)
+          )
+            return;
           localStorage.removeItem("nainit_token");
           localStorage.removeItem("nainit_user");
-        } catch { /* Storage may be disabled; keep the session signed out. */ }
+        } catch {
+          /* Storage may be disabled; keep the session signed out. */
+        }
       } finally {
         if (active) setLoading(false);
       }
     };
     void restore();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   const persist = (u: User, token: string) => {
@@ -47,17 +63,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(async (email: string, password: string) => {
     const res = await api.login(email, password);
-    if (res.user.role !== "admin") throw new Error("Administrator access required.");
+    if (res.user.role !== "admin")
+      throw new Error("Administrator access required.");
     persist({ ...res.user, token: res.token }, res.token);
   }, []);
 
   const logout = useCallback(() => {
     setUser(null);
-    localStorage.removeItem("nainit_user");
-    localStorage.removeItem("nainit_token");
+    try {
+      localStorage.removeItem("nainit_user");
+      localStorage.removeItem("nainit_token");
+    } catch {
+      /* Storage may be disabled. */
+    }
   }, []);
 
-  const value = useMemo(() => ({ user, loading, login, logout }), [user, loading, login, logout]);
+  const value = useMemo(
+    () => ({ user, loading, login, logout }),
+    [user, loading, login, logout],
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

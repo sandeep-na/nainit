@@ -11,15 +11,22 @@ type Props = {
   className?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;
 
-export function Button({ href, variant = "primary", children, className, ...rest }: Props) {
+export function Button({
+  href,
+  variant = "primary",
+  children,
+  className,
+  ...rest
+}: Props) {
   const styles = cn(
-    "active:scale-[0.96] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300",
+    "disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.96] inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300",
     variant === "primary" &&
-      "bg-gradient-to-r from-sky-500 via-violet-500 to-teal-400 text-white shadow-lg shadow-violet-500/25 hover:shadow-xl hover:shadow-sky-500/30 hover:brightness-110",
+      "bg-violet-600 text-white shadow-lg shadow-violet-500/25 hover:shadow-xl hover:brightness-110",
     variant === "ghost" &&
       "border border-slate-300/60 text-current hover:border-sky-400 hover:text-sky-500 dark:border-white/15",
-    variant === "dark" && "bg-[#0a1128] text-white hover:bg-[#16205a] dark:bg-white dark:text-[#0a1128]",
-    className
+    variant === "dark" &&
+      "bg-[#0a1128] text-white hover:bg-[#16205a] dark:bg-white dark:text-[#0a1128]",
+    className,
   );
   const inner = (
     <motion.span
@@ -30,6 +37,19 @@ export function Button({ href, variant = "primary", children, className, ...rest
       {children}
     </motion.span>
   );
-  if (href) return <Link href={href} className={styles} aria-label={typeof children === "string" ? children : undefined}>{inner}</Link>;
-  return <button className={styles} {...rest}>{inner}</button>;
+  if (href)
+    return (
+      <Link
+        href={href}
+        className={styles}
+        aria-label={typeof children === "string" ? children : undefined}
+      >
+        {inner}
+      </Link>
+    );
+  return (
+    <button className={styles} {...rest}>
+      {inner}
+    </button>
+  );
 }

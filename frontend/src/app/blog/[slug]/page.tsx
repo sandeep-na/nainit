@@ -10,7 +10,11 @@ export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const p = posts.find((x) => x.slug === slug);
   if (!p) notFound();
@@ -18,11 +22,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     alternates: { canonical: `/blog/${p.slug}` },
     title: `${p.title} — NainIT Blog`,
     description: p.excerpt,
-    openGraph: { type: "article", title: p.title, description: p.excerpt, publishedTime: p.date, authors: [p.author], tags: p.tags, url: `/blog/${p.slug}`, images: [{ url: p.image }] },
+    openGraph: {
+      type: "article",
+      title: p.title,
+      description: p.excerpt,
+      publishedTime: p.date,
+      authors: [p.author],
+      tags: p.tags,
+      url: `/blog/${p.slug}`,
+      images: [{ url: p.image }],
+    },
   });
 }
 
-export default async function BlogSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogSlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const post = posts.find((item) => item.slug === slug);
   if (!post) notFound();
@@ -33,12 +50,23 @@ export default async function BlogSlugPage({ params }: { params: Promise<{ slug:
     description: post.excerpt,
     image: new URL(post.image, "https://nainitsolutions.com").href,
     datePublished: post.date,
-    author: { "@type": post.author === "NainIT Editorial Team" ? "Organization" : "Person", name: post.author },
+    author: {
+      "@type":
+        post.author === "NainIT Editorial Team" ? "Organization" : "Person",
+      name: post.author,
+    },
     publisher: { "@type": "Organization", name: "NainIT Solutions" },
     mainEntityOfPage: `https://nainitsolutions.com/blog/${post.slug}`,
   };
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    <BlogDetail key={slug} slug={slug} />
-  </>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <BlogDetail key={slug} slug={slug} />
+    </>
+  );
 }

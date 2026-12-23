@@ -21,14 +21,24 @@ export function CtaBanner() {
             aria-hidden
           />
           <h2 className="relative text-3xl font-bold max-sm:text-[28px] sm:text-4xl">
-            Have a project in mind? <span className="bg-[linear-gradient(92deg,#38bdf8_0%,#8b5cf6_55%,#2dd4bf_100%)] bg-clip-text text-transparent">Let&apos;s build it right.</span>
+            Have a project in mind?{" "}
+            <span className="text-violet-600 dark:text-violet-400">
+              Let&apos;s build it right.
+            </span>
           </h2>
           <p className="relative mx-auto mt-3 max-w-xl text-slate-300">
-            Get a fixed-scope proposal within 48 hours — architecture, timeline and honest pricing.
+            Get a fixed-scope proposal within 48 hours — architecture, timeline
+            and honest pricing.
           </p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
             <Button href="/contact">Start your project →</Button>
-            <Button href="/portfolio" variant="ghost" className="border-white/20 text-white">See our work</Button>
+            <Button
+              href="/portfolio"
+              variant="ghost"
+              className="border-white/20 text-white"
+            >
+              See our work
+            </Button>
           </div>
         </div>
       </Reveal>

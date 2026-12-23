@@ -1,0 +1,99 @@
+.field {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field > label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.control {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffffb3;
+  transition: border-color 0.2s;
+}
+.control:focus-within {
+  border-color: var(--field-focus);
+}
+.control[data-invalid="true"] {
+  border-color: #fb7185;
+}
+.country {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 108px;
+  border-right: 1px solid #e2e8f0;
+}
+.country > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.chevron {
+  margin-left: auto;
+  color: var(--muted);
+}
+.country select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.country:focus-within {
+  background: #94bfe010;
+  border-radius: 11px 0 0 11px;
+}
+.control > input {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 0 12px 12px 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+}
+.control > input::placeholder {
+  color: #94a3b8;
+}
+.control:has(input:disabled) {
+  opacity: 0.6;
+}
+.error {
+  font-size: 12px;
+  font-weight: 500;
+  color: #e11d48;
+}
+:global(.dark) .control {
+  border-color: #ffffff1a;
+  background: #ffffff0d;
+}
+:global(.dark) .control:focus-within {
+  border-color: var(--field-focus);
+}
+:global(.dark) .control[data-invalid="true"] {
+  border-color: #fb7185;
+}
+:global(.dark) .country {
+  border-right-color: #ffffff1a;
+}
+:global(.dark) .error {
+  color: #fda4af;
+}

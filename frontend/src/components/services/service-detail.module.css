@@ -21,10 +21,7 @@
   }
 }
 .backdrop {
-  background:
-    radial-gradient(ellipse at 20% 25%, #38bdf811, transparent 50%),
-    radial-gradient(ellipse at 80% 50%, #8b5cf614, transparent 50%),
-    radial-gradient(ellipse at 50% 100%, #2dd4bf0d, transparent 55%);
+  background: transparent;
 }
 .orbit {
   width: 920px;
@@ -47,15 +44,27 @@
   }
 }
 .intro {
-  font-size: clamp(.875rem, 1.4vw, 1.0625rem);
+  font-size: clamp(0.875rem, 1.4vw, 1.0625rem);
   line-height: 1.7;
 }
-.anchor { scroll-margin-top: 150px; }
-.faq summary { list-style: none; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq[open] summary { color: #7c3aed; }
-.faq[open] summary span:last-child { transform: rotate(45deg); }
-:global(.dark) .faq[open] summary { color: #c4b5fd; }
+.anchor {
+  scroll-margin-top: 150px;
+}
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] summary {
+  color: #7c3aed;
+}
+.faq[open] summary span:last-child {
+  transform: rotate(45deg);
+}
+:global(.dark) .faq[open] summary {
+  color: #c4b5fd;
+}
 
 /* Small phones with short height: max-sm Tailwind breakpoint + height, no raw @media */
 .hero {

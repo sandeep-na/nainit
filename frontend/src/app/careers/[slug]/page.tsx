@@ -7,16 +7,26 @@ export function generateStaticParams() {
   return jobs.map((j) => ({ slug: j.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const j = jobs.find((x) => x.slug === slug);
   return siteMetadata({
     title: j ? `${j.title} — Careers at NainIT` : "Role — NainIT Careers",
-    description: j ? `${j.title} · ${j.team} · ${j.location} · ${j.type} · ${j.salary}. ${j.description}` : "",
+    description: j
+      ? `${j.title} · ${j.team} · ${j.location} · ${j.type} · ${j.salary}. ${j.description}`
+      : "",
   });
 }
 
-export default async function JobSlugPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function JobSlugPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   return <JobDetail slug={slug} />;
 }

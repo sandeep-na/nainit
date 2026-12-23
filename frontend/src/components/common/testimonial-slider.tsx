@@ -29,9 +29,16 @@ function SlideCard({ t, index }: { t: Testimonial; index: number }) {
         <div className="text-amber-400" aria-label={`${t.rating} stars`}>
           {"★".repeat(t.rating)}
         </div>
-        <span className="font-display text-3xl leading-none text-sky-500/25">&rdquo;</span>
+        <span className="font-display text-3xl leading-none text-sky-500/25">
+          &rdquo;
+        </span>
       </div>
-      <p className={cn("mt-2 flex-1 text-[15px] leading-relaxed", !open && "line-clamp-4")}>
+      <p
+        className={cn(
+          "mt-2 flex-1 text-[15px] leading-relaxed",
+          !open && "line-clamp-4",
+        )}
+      >
         &ldquo;{t.quote}&rdquo;
       </p>
       <button
@@ -76,7 +83,11 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
         }}
         loop={items.length > 3}
         speed={600}
-        autoplay={{ delay: 3800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        autoplay={{
+          delay: 3800,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        }}
         pagination={{ clickable: true, el: ".testimonial-pagination" }}
         navigation={{ prevEl, nextEl }}
         className="!pb-12"
@@ -89,7 +100,7 @@ export function TestimonialSlider({ items }: { items: Testimonial[] }) {
       </Swiper>
 
       <div className="mt-2 flex items-center justify-between">
-        <div className="testimonial-pagination flex gap-2 [&_.swiper-pagination-bullet]:size-2 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-slate-300 dark:[&_.swiper-pagination-bullet]:bg-white/20 [&_.swiper-pagination-bullet-active]:!w-6 [&_.swiper-pagination-bullet-active]:!bg-gradient-to-r [&_.swiper-pagination-bullet-active]:from-sky-500 [&_.swiper-pagination-bullet-active]:to-violet-500" />
+        <div className="testimonial-pagination flex gap-2 [&_.swiper-pagination-bullet]:size-2 [&_.swiper-pagination-bullet]:rounded-full [&_.swiper-pagination-bullet]:bg-slate-300 dark:[&_.swiper-pagination-bullet]:bg-white/20 [&_.swiper-pagination-bullet-active]:!w-6 [&_.swiper-pagination-bullet-active]:!bg-violet-600" />
         <div className="flex gap-2">
           <button
             ref={(n) => setPrevEl(n)}

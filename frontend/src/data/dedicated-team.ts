@@ -12,11 +12,20 @@ export const teamCategories: TeamCategory[] = [
       {
         slug: "python-developer",
         title: "Python Developer",
-        tagline: "APIs, automation and data-heavy backends in Django & FastAPI.",
+        tagline:
+          "APIs, automation and data-heavy backends in Django & FastAPI.",
         description:
           "Our Python developers build clean, typed, well-tested backends — REST and GraphQL APIs, workers, integrations and admin tooling. They profile before they optimise and document everything they ship.",
         icon: "code",
-        skills: ["Python 3.12+", "Django / DRF", "FastAPI", "PostgreSQL", "Celery / Redis", "Docker", "Pytest"],
+        skills: [
+          "Python 3.12+",
+          "Django / DRF",
+          "FastAPI",
+          "PostgreSQL",
+          "Celery / Redis",
+          "Docker",
+          "Pytest",
+        ],
         responsibilities: [
           "Design and build versioned REST/GraphQL APIs",
           "Model data and write efficient ORM queries",
@@ -35,7 +44,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Next.js specialists who care about Core Web Vitals as much as DX — App Router, server components, edge caching and SEO baked in from the first commit.",
         icon: "code",
-        skills: ["Next.js 14/15", "React + TypeScript", "Tailwind CSS", "Server Components", "Vercel / Edge", "SEO & Metadata API", "Playwright"],
+        skills: [
+          "Next.js 14/15",
+          "React + TypeScript",
+          "Tailwind CSS",
+          "Server Components",
+          "Vercel / Edge",
+          "SEO & Metadata API",
+          "Playwright",
+        ],
         responsibilities: [
           "Build App Router pages with streaming SSR",
           "Optimise LCP, CLS and INP budgets",
@@ -54,7 +71,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "React engineers who turn Figma into accessible, state-managed, test-covered interfaces — from admin consoles to customer-facing product UI.",
         icon: "code",
-        skills: ["React 18/19", "TypeScript", "Redux / Zustand", "React Query", "Vite", "Storybook", "Vitest"],
+        skills: [
+          "React 18/19",
+          "TypeScript",
+          "Redux / Zustand",
+          "React Query",
+          "Vite",
+          "Storybook",
+          "Vitest",
+        ],
         responsibilities: [
           "Build reusable component libraries",
           "Manage client state and server cache",
@@ -73,7 +98,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Node.js developers who build observable, horizontally-scalable services — queues, websockets, gateways and scheduled pipelines with proper tracing.",
         icon: "code",
-        skills: ["Node.js", "Express / NestJS", "PostgreSQL / MongoDB", "RabbitMQ / Kafka", "Socket.io", "Jest", "AWS Lambda"],
+        skills: [
+          "Node.js",
+          "Express / NestJS",
+          "PostgreSQL / MongoDB",
+          "RabbitMQ / Kafka",
+          "Socket.io",
+          "Jest",
+          "AWS Lambda",
+        ],
         responsibilities: [
           "Design service boundaries and contracts",
           "Build auth, billing and webhook flows",
@@ -92,7 +125,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Flutter developers who ship store-ready apps with offline sync, push, deep links and platform-channel integrations — reviewed against store guidelines before submission.",
         icon: "code",
-        skills: ["Flutter / Dart", "Riverpod / Bloc", "Firebase", "REST / GraphQL", "In-app purchases", "Fastlane", "Patrol testing"],
+        skills: [
+          "Flutter / Dart",
+          "Riverpod / Bloc",
+          "Firebase",
+          "REST / GraphQL",
+          "In-app purchases",
+          "Fastlane",
+          "Patrol testing",
+        ],
         responsibilities: [
           "Build pixel-accurate cross-platform UI",
           "Integrate native SDKs via channels",
@@ -111,7 +152,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Full-stack developers who take a ticket from database migration to deployed UI — ideal when you need one accountable engineer across the whole slice.",
         icon: "code",
-        skills: ["Next.js + Node.js", "TypeScript", "PostgreSQL", "Prisma / Drizzle", "Tailwind CSS", "Docker", "CI/CD"],
+        skills: [
+          "Next.js + Node.js",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma / Drizzle",
+          "Tailwind CSS",
+          "Docker",
+          "CI/CD",
+        ],
         responsibilities: [
           "Own features end to end",
           "Model schema and write migrations",
@@ -140,7 +189,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Servant-leaders who keep sprints honest — facilitation, impediment removal and flow metrics, plus coaching for teams new to agile.",
         icon: "users",
-        skills: ["Scrum / Kanban", "Jira / Linear", "Facilitation", "Flow metrics", "Retrospectives", "Conflict resolution", "Agile coaching"],
+        skills: [
+          "Scrum / Kanban",
+          "Jira / Linear",
+          "Facilitation",
+          "Flow metrics",
+          "Retrospectives",
+          "Conflict resolution",
+          "Agile coaching",
+        ],
         responsibilities: [
           "Run standups, planning and retros",
           "Clear blockers within one business day",
@@ -159,7 +216,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Delivery managers who coordinate pods, vendors and dependencies across workstreams — with RAID logs, release trains and executive-ready reporting.",
         icon: "users",
-        skills: ["Release planning", "RAID management", "Dependency mapping", "Stakeholder comms", "OKRs", "Budget tracking", "Vendor coordination"],
+        skills: [
+          "Release planning",
+          "RAID management",
+          "Dependency mapping",
+          "Stakeholder comms",
+          "OKRs",
+          "Budget tracking",
+          "Vendor coordination",
+        ],
         responsibilities: [
           "Own the release calendar end to end",
           "Manage risks, issues and dependencies",
@@ -178,7 +243,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "PMP-style project managers for scoped builds — plans, baselines, change control and weekly demos, so fixed price stays fixed.",
         icon: "users",
-        skills: ["Scope baselining", "MS Project / ClickUp", "Change control", "Budget control", "Client reporting", "QA coordination", "Handover docs"],
+        skills: [
+          "Scope baselining",
+          "MS Project / ClickUp",
+          "Change control",
+          "Budget control",
+          "Client reporting",
+          "QA coordination",
+          "Handover docs",
+        ],
         responsibilities: [
           "Lock scope, schedule and budget",
           "Run weekly demos and sign-offs",
@@ -197,7 +270,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Embedded product owners who turn stakeholder wishes into sliced, acceptance-criteria-ready stories — and say no with data when it matters.",
         icon: "users",
-        skills: ["Backlog refinement", "User stories + AC", "Prioritisation (RICE)", "Stakeholder interviews", "Roadmapping", "Analytics", "UAT sign-off"],
+        skills: [
+          "Backlog refinement",
+          "User stories + AC",
+          "Prioritisation (RICE)",
+          "Stakeholder interviews",
+          "Roadmapping",
+          "Analytics",
+          "UAT sign-off",
+        ],
         responsibilities: [
           "Own and order the product backlog",
           "Write stories with clear acceptance criteria",
@@ -226,7 +307,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Business analysts who run discovery workshops, map as-is/to-be processes and produce traceable requirements your team can estimate against.",
         icon: "chart",
-        skills: ["Discovery workshops", "BRD / FRD", "BPMN process maps", "User journeys", "Gap analysis", "UAT planning", "SQL basics"],
+        skills: [
+          "Discovery workshops",
+          "BRD / FRD",
+          "BPMN process maps",
+          "User journeys",
+          "Gap analysis",
+          "UAT planning",
+          "SQL basics",
+        ],
         responsibilities: [
           "Elicit requirements from stakeholders",
           "Document processes and use cases",
@@ -245,7 +334,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Systems analysts who translate requirements into integration maps, data flows and API contracts — the bridge between your BA docs and the build.",
         icon: "chart",
-        skills: ["Systems mapping", "API contracts", "Data flow diagrams", "Integration specs", "ERD modelling", "Non-functional reqs", "Postman / OpenAPI"],
+        skills: [
+          "Systems mapping",
+          "API contracts",
+          "Data flow diagrams",
+          "Integration specs",
+          "ERD modelling",
+          "Non-functional reqs",
+          "Postman / OpenAPI",
+        ],
         responsibilities: [
           "Map systems and integrations",
           "Specify APIs and data contracts",
@@ -264,7 +361,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Data analysts who clean messy data, build trusted dashboards and answer the questions leadership actually asks — with definitions everyone agrees on.",
         icon: "chart",
-        skills: ["SQL", "Power BI / Metabase", "Excel / Sheets", "dbt basics", "KPI definitions", "Funnel analysis", "Data QA"],
+        skills: [
+          "SQL",
+          "Power BI / Metabase",
+          "Excel / Sheets",
+          "dbt basics",
+          "KPI definitions",
+          "Funnel analysis",
+          "Data QA",
+        ],
         responsibilities: [
           "Define metrics with stakeholders",
           "Build and maintain dashboards",
@@ -293,7 +398,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "AI engineers who ship chat, search and automation on top of frontier models — prompt systems, function calling, evals and cost-aware model routing.",
         icon: "chip",
-        skills: ["OpenAI / Anthropic APIs", "LangChain / LlamaIndex", "RAG pipelines", "Vector DBs", "Evals + guardrails", "Prompt systems", "Cost optimisation"],
+        skills: [
+          "OpenAI / Anthropic APIs",
+          "LangChain / LlamaIndex",
+          "RAG pipelines",
+          "Vector DBs",
+          "Evals + guardrails",
+          "Prompt systems",
+          "Cost optimisation",
+        ],
         responsibilities: [
           "Design LLM feature architecture",
           "Build RAG over your data",
@@ -312,7 +425,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "ML engineers who own the full lifecycle — data pipelines, training, serving infrastructure and drift monitoring for classic ML workloads.",
         icon: "chip",
-        skills: ["Python / PyTorch", "scikit-learn", "MLflow", "Feature stores", "Model serving", "Drift monitoring", "Kubernetes"],
+        skills: [
+          "Python / PyTorch",
+          "scikit-learn",
+          "MLflow",
+          "Feature stores",
+          "Model serving",
+          "Drift monitoring",
+          "Kubernetes",
+        ],
         responsibilities: [
           "Build training and eval pipelines",
           "Serve models with versioning",
@@ -331,7 +452,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "Data scientists who frame the business question first — then model churn, LTV, demand or risk with rigorous validation and plain-English readouts.",
         icon: "chip",
-        skills: ["Python / pandas", "Statistics", "Forecasting", "Segmentation", "A/B testing", "Visualisation", "Stakeholder storytelling"],
+        skills: [
+          "Python / pandas",
+          "Statistics",
+          "Forecasting",
+          "Segmentation",
+          "A/B testing",
+          "Visualisation",
+          "Stakeholder storytelling",
+        ],
         responsibilities: [
           "Frame measurable questions",
           "Build and validate models",
@@ -350,7 +479,15 @@ export const teamCategories: TeamCategory[] = [
         description:
           "LLM specialists for the hard parts — domain fine-tuning, multi-step agents, long-context retrieval and red-teaming before your launch.",
         icon: "chip",
-        skills: ["Fine-tuning / LoRA", "Agent frameworks", "Long-context RAG", "Eval harnesses", "Red-teaming", "Quantisation", "Tracing (LangSmith)"],
+        skills: [
+          "Fine-tuning / LoRA",
+          "Agent frameworks",
+          "Long-context RAG",
+          "Eval harnesses",
+          "Red-teaming",
+          "Quantisation",
+          "Tracing (LangSmith)",
+        ],
         responsibilities: [
           "Tune models on your domain data",
           "Build and test agent workflows",
@@ -370,9 +507,16 @@ export function getTeamCategory(slug: string) {
   return teamCategories.find((c) => c.slug === slug);
 }
 
-export function getAllTeamRoles(): (TeamRole & { categorySlug: string; categoryTitle: string })[] {
+export function getAllTeamRoles(): (TeamRole & {
+  categorySlug: string;
+  categoryTitle: string;
+})[] {
   return teamCategories.flatMap((c) =>
-    c.roles.map((r) => ({ ...r, categorySlug: c.slug, categoryTitle: c.title }))
+    c.roles.map((r) => ({
+      ...r,
+      categorySlug: c.slug,
+      categoryTitle: c.title,
+    })),
   );
 }
 

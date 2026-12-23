@@ -34,7 +34,14 @@ function Particles({ count = 600 }: { count?: number }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.035} color="#38bdf8" transparent opacity={0.75} sizeAttenuation depthWrite={false} />
+      <pointsMaterial
+        size={0.035}
+        color="#38bdf8"
+        transparent
+        opacity={0.75}
+        sizeAttenuation
+        depthWrite={false}
+      />
     </points>
   );
 }
@@ -51,11 +58,22 @@ function Core() {
     <Float speed={2} rotationIntensity={0.6} floatIntensity={1.2}>
       <mesh ref={ref}>
         <icosahedronGeometry args={[1.15, 1]} />
-        <meshStandardMaterial color="#7c3aed" wireframe transparent opacity={0.55} />
+        <meshStandardMaterial
+          color="#7c3aed"
+          wireframe
+          transparent
+          opacity={0.55}
+        />
       </mesh>
       <mesh scale={0.62}>
         <icosahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#0ea5e9" emissive="#0ea5e9" emissiveIntensity={0.5} roughness={0.25} metalness={0.7} />
+        <meshStandardMaterial
+          color="#0ea5e9"
+          emissive="#0ea5e9"
+          emissiveIntensity={0.5}
+          roughness={0.25}
+          metalness={0.7}
+        />
       </mesh>
     </Float>
   );
@@ -67,7 +85,11 @@ export default function HeroScene() {
       <Canvas
         camera={{ position: [0, 0, 4.8], fov: 45 }}
         dpr={[1, 1.75]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
       >
         <ambientLight intensity={0.7} />
         <pointLight position={[5, 5, 5]} intensity={1.2} color="#38bdf8" />
